@@ -12,7 +12,8 @@
 * { box-sizing: border-box; }
 body {
   margin: 0 auto;
-  width: min(1200px, 91%);
+  max-width: 1200px;
+  padding-inline: clamp(20px, 5vw, 64px);
 }
 a { color: inherit; text-underline-offset: .3em; }
 a:hover { color: var(--sakura); }
@@ -24,6 +25,12 @@ header, footer, figcaption { justify-content: space-between; }
 header, footer { padding: 1.4rem 0; }
 header { border-bottom: 1px solid var(--rule); }
 header a, .button, footer a { text-decoration: none; }
+.projects-link {
+  padding: .5rem .85rem;
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+  background: #191521;
+}
 .brand { font-weight: 650; gap: .45rem; }
 header > a:last-child, footer, .eyebrow, figcaption { font: .8rem/1.6 ui-monospace, monospace; }
 .hero { display: grid; grid-template-columns: 4fr 5fr; gap: 5%; align-items: center; padding: clamp(3rem, 8vw, 7rem) 0; }
