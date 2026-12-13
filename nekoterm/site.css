@@ -6,7 +6,8 @@
   --rule: #403546;
   font-family: "General Sans", system-ui, sans-serif;
   color: var(--ink);
-  background: #100e17 radial-gradient(ellipse at 85% 25%, #312031, transparent 55%) fixed;
+  background: #100e17 radial-gradient(ellipse 48% 64% at 52% 25%, #312031, transparent) fixed no-repeat;
+  scrollbar-color: #82758a #100e17;
 }
 * { box-sizing: border-box; }
 body {
