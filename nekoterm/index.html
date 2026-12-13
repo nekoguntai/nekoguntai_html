@@ -18,15 +18,18 @@
   <main id="main">
     <section class="hero" aria-labelledby="title">
       <div>
-        <p class="eyebrow">Native terminal</p>
+        <p class="eyebrow"><img src="assets/logo.svg" width="42" height="42" alt="">Native terminal</p>
         <h1 id="title">NekoTerm</h1>
         <p class="intro">Local shells, remote machines, and files in one GPU-rendered Rust workspace.</p>
         <div class="actions"><a class="button" href="https://github.com/nekoguntai-castle/nekoterm/releases">Get NekoTerm ↓</a>
           <a href="https://github.com/nekoguntai-castle/nekoterm">View source ↗</a></div>
       </div>
-      <figure>
-        <a href="assets/workspace.png" aria-label="Open full-size NekoTerm workspace screenshot"><img src="assets/workspace.png" width="2560" height="1600" alt="Split terminals beside the docked Files browser in NekoTerm"></a>
-        <figcaption>Workspace view <a href="assets/workspace.png">Full size ↗</a></figcaption>
+      <figure class="perch">
+        <pre class="cat" aria-hidden="true"> /&#92;_/&#92;
+( o.o )
+ &gt; ^ &lt;</pre>
+        <a href="assets/bookmarks.png" aria-label="Open full session bookmarks screenshot"><img src="assets/bookmarks-detail.png" width="1552" height="404" alt="Bookmarks sidebar with production, staging, development, and hardware groups beside the terminal"></a>
+        <figcaption>Session bookmarks<a href="assets/bookmarks.png">Full size ↗</a></figcaption>
       </figure>
     </section>
     <section aria-labelledby="workspace">
@@ -35,6 +38,19 @@
         <article><h3>Split terminals</h3><p>Tile shells side by side, search their scrollback, and jump back to an earlier command at its prompt.</p></article>
         <article><h3>Remote sessions</h3><p>Import hosts from your SSH config and group bookmarks by environment. Open a serial connection or remote desktop in its own pane.</p></article>
         <article><h3>File transfers</h3><p>Dock the SFTP browser beside a shell. Follow the terminal’s current folder, compare directories, and drag files between machines.</p></article>
+      </div>
+    </section>
+    <section aria-labelledby="closer">
+      <h2 id="closer">A closer look</h2>
+      <div class="gallery">
+      <figure class="detail">
+        <a href="assets/workspace.png" aria-label="Open full docked file browser screenshot"><img src="assets/workspace-detail.png" width="1504" height="400" alt="Local drives docked beside an active PowerShell session"></a>
+        <figcaption>Docked file browser<a href="assets/workspace.png">Full size ↗</a></figcaption>
+      </figure>
+      <figure class="detail">
+        <a href="assets/broadcast.png" aria-label="Open full broadcast typing screenshot"><img src="assets/broadcast-detail.png" width="1512" height="404" alt="Broadcast status strip and a command sent to multiple terminal panes"></a>
+        <figcaption>Broadcast typing<a href="assets/broadcast.png">Full size ↗</a></figcaption>
+      </figure>
       </div>
     </section>
   </main>

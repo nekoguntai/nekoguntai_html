@@ -45,3 +45,24 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); }
 @media (max-width: 760px) {
   .hero, .features { grid-template-columns: 1fr; gap: 2rem; }
 }
+.eyebrow { display: flex; align-items: center; gap: .8rem; }
+.perch { position: relative; border-color: #58675e; }
+.cat {
+  position: absolute;
+  bottom: 100%;
+  right: 1.5rem;
+  margin: 0;
+  padding-bottom: 2px;
+  font: bold 1.05rem/.87 ui-monospace, monospace;
+  color: #7ee8c4;
+  transform-origin: bottom center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cat { transition: transform .2s ease; }
+  .perch:hover .cat, .perch:focus-within .cat { transform: rotate(7deg); }
+}
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: 2rem 0 4rem; }
+@media (max-width: 760px) {
+  .perch { margin-top: 2rem; }
+  .gallery { grid-template-columns: 1fr; }
+}
