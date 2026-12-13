@@ -1,0 +1,50 @@
+:root {
+  color-scheme: dark;
+  --ink: #f5ecdc;
+  --muted: #b9afc4;
+  --sakura: #f4aeb9;
+  --rule: #403546;
+  font-family: "General Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: #100e17;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  width: min(1200px, 91%);
+  background: radial-gradient(ellipse at 85% 25%, #312031, transparent 55%) fixed;
+}
+a { color: inherit; text-underline-offset: .3em; }
+a:hover { color: var(--sakura); }
+a:focus-visible { outline: 2px solid var(--sakura); outline-offset: 4px; }
+.skip { position: absolute; top: -5rem; }
+.skip:focus { top: .5rem; background: #100e17; }
+header, footer, figcaption, .actions, .brand { display: flex; align-items: center; gap: 1rem; }
+header, footer, figcaption { justify-content: space-between; }
+header, footer { padding: 1.4rem 0; }
+header { border-bottom: 1px solid var(--rule); }
+header a, .button, footer a { text-decoration: none; }
+.brand { font-weight: 650; gap: .45rem; }
+header > a:last-child, footer, .eyebrow, figcaption, h2 span { font: .8rem/1.6 ui-monospace, monospace; }
+.hero { display: grid; grid-template-columns: 4fr 5fr; gap: 5%; align-items: center; padding: clamp(3rem, 8vw, 7rem) 0; }
+.eyebrow { text-transform: uppercase; letter-spacing: .15em; color: var(--sakura); }
+h1 { font-size: clamp(3rem, 6vw, 6rem); line-height: 1; letter-spacing: -.07em; margin: .25em 0; }
+h1 span { color: var(--sakura); font-size: .57em; vertical-align: .08em; }
+.intro, article p { color: var(--muted); line-height: 1.65; }
+.intro { max-width: 30em; font-size: 1.14rem; }
+.actions { flex-wrap: wrap; margin-top: 2rem; }
+.button { padding: .8rem 1.15rem; border-radius: .35rem; background: var(--sakura); color: #231321; font-weight: 650; }
+.button:hover { color: #231321; background: #ffd5db; }
+figure { margin: 0; background: #191521; border: 1px solid var(--rule); border-radius: 8px; padding: .55rem; box-shadow: 0 22px 60px #08060d66; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: .5rem .4rem 0; color: var(--muted); }
+h2 { border-top: 1px solid var(--rule); padding-top: 2rem; letter-spacing: -.035em; }
+h2 span { color: var(--sakura); margin-right: 1em; letter-spacing: .12em; }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 2rem 0 4rem; }
+article { border-left: 2px solid var(--rule); padding-left: 1rem; }
+h3 { margin: 0; }
+article p { margin: .65rem 0 0; }
+footer { border-top: 1px solid var(--rule); color: var(--muted); }
+@media (max-width: 760px) {
+  .hero, .features { grid-template-columns: 1fr; gap: 2rem; }
+}
