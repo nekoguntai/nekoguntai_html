@@ -40,4 +40,6 @@ bump_root() {
 echo "Versioning site assets..."
 bump_root "."
 bump_root "sanctuary"
+nekoterm_css_v=$(sha256sum nekoterm/site.css | cut -c1-8)
+sed -E -i "s|(href=\"site\.css)(\?v=[^\"]*)?(\")|\1?v=$nekoterm_css_v\3|g" nekoterm/index.html
 echo "Done."
