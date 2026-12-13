@@ -1,19 +1,42 @@
-name: Check asset versions
+name: Publish static site
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  check:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify stylesheet and script versions
+      - name: Prepare tracked site files and version local assets
         run: |
-          bash scripts/version-assets.sh
-          git diff --exit-code || {
-            echo "::error::Run bash scripts/version-assets.sh and commit the updated HTML."
-            exit 1
-          }
+          mkdir _site
+          git archive HEAD | tar -x -C _site
+          bash scripts/version-assets.sh _site
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
