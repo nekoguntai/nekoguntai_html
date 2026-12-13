@@ -4,6 +4,7 @@
   --muted: #b9afc4;
   --sakura: #f4aeb9;
   --rule: #403546;
+  --preview-inset: clamp(12px, 2vw, 28px);
   font-family: "General Sans", system-ui, sans-serif;
   color: var(--ink);
   background: #100e17 radial-gradient(ellipse 48% 64% at 52% 25%, #312031, transparent) fixed no-repeat;
@@ -41,7 +42,7 @@ h1 { font-size: clamp(3rem, 6vw, 6rem); line-height: 1; letter-spacing: -.07em; 
 .actions { flex-wrap: wrap; margin-top: 2rem; }
 .button { padding: .8rem 1.15rem; border-radius: .35rem; background: var(--sakura); color: #231321; font-weight: 650; }
 .button:hover { color: #231321; background: #ffd5db; }
-figure { margin: 0; background: #191521; border: 1px solid var(--rule); border-radius: 8px; padding: .55rem; box-shadow: 0 22px 60px #08060d66; }
+figure { margin: 0; background: #191521; border: 1px solid var(--rule); border-radius: 8px; padding: clamp(12px, 1.25vw, 20px); box-shadow: 0 22px 60px #08060d66; }
 figure img { display: block; width: 100%; height: auto; }
 figcaption { padding: .5rem .4rem 0; color: var(--muted); }
 h2 { border-top: 1px solid var(--rule); padding-top: 2rem; letter-spacing: -.035em; }
@@ -54,7 +55,7 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); }
   .hero, .features { grid-template-columns: 1fr; gap: 2rem; }
 }
 .eyebrow { display: flex; align-items: center; gap: .8rem; }
-.perch { position: relative; border-color: #58675e; }
+.perch { margin-inline: var(--preview-inset); position: relative; border-color: #58675e; }
 .cat {
   position: absolute;
   bottom: 100%;
@@ -69,7 +70,7 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); }
   .cat { transition: transform .2s ease; }
   .perch:hover .cat, .perch:focus-within .cat { transform: rotate(7deg); }
 }
-.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: 2rem 0 4rem; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: 2rem var(--preview-inset) 4rem; }
 @media (max-width: 760px) {
   .perch { margin-top: 2rem; }
   .gallery { grid-template-columns: 1fr; }
